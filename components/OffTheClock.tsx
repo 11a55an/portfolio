@@ -1,10 +1,11 @@
 import Image from "next/image"
-import { football, letterboxdUsername, links, playlists } from "@/lib/content"
+import { football, letterboxdUsername, links, spotifyPlaylistId } from "@/lib/content"
 import { getRecentlyWatched, type DiaryEntry } from "@/lib/letterboxd"
+import { getShuffledPlaylist } from "@/lib/spotify"
 import { SectionHeading } from "./SectionHeading"
 
 const posterColors = ["bg-poster-sand", "bg-highlight", "bg-poster-blue", "bg-poster-pink", "bg-poster-yellow"]
-const playlistColors = ["bg-poster-blue", "bg-highlight", "bg-poster-pink"]
+const playlistColors = ["bg-poster-blue", "bg-highlight", "bg-poster-pink", "bg-poster-yellow"]
 const cardTitle = "font-display text-[34px] uppercase"
 const caption = "font-mono text-xs text-subtle"
 const footerLink = "underline-grow self-start py-1.5 font-mono text-[13px] text-ink"
@@ -70,8 +71,9 @@ async function FilmsCard() {
   )
 }
 
-function MusicCard() {
+async function MusicCard() {
   const equalizerDelays = ["0s", "-.3s", "-.6s", "-.15s"]
+  const playlist = await getShuffledPlaylist(spotifyPlaylistId)
 
   return (
     <div className="lift flex min-w-0 flex-[1_1_340px] flex-col gap-5 rounded-3xl border border-line bg-card p-7">
@@ -83,33 +85,46 @@ function MusicCard() {
           ))}
         </div>
       </div>
-      <div className={caption}>playlists I made on Spotify</div>
-      <div className="flex flex-col gap-1">
-        {playlists.map((playlist, index) => (
-          <a
-            key={index}
-            href={playlist.url}
-            target="_blank"
-            rel="noreferrer"
-            className="hover-row flex items-center gap-3.5 rounded-[10px] px-2 py-2.5"
-          >
-            <span
-              className={`box-border flex size-12 flex-none items-end rounded p-[5px] font-display text-sm text-[#0b0b0f] ${playlistColors[index % playlistColors.length]}`}
+      <a href={links.spotify} target="_blank" rel="noreferrer" className="flex items-center gap-4">
+        {playlist?.coverUrl ? (
+          <Image src={playlist.coverUrl} alt={`${playlist.name} cover`} width={72} height={72} className="size-[72px] flex-none rounded-md object-cover" />
+        ) : (
+          <span className="size-[72px] flex-none rounded-md bg-highlight" />
+        )}
+        <span className="flex min-w-0 flex-col gap-1">
+          <span className="font-display text-[28px] leading-none uppercase">{playlist?.name ?? "My playlist"}</span>
+          <span className={caption}>everything I like, in one playlist</span>
+        </span>
+      </a>
+      {playlist && playlist.tracks.length > 0 && (
+        <div className="flex flex-col gap-1">
+          <div className={`${caption} px-2 pb-1`}>on shuffle right now</div>
+          {playlist.tracks.map((track, index) => (
+            <a
+              key={track.url}
+              href={track.url}
+              target="_blank"
+              rel="noreferrer"
+              className="hover-row flex items-center gap-3.5 rounded-[10px] px-2 py-2"
             >
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className="text-[15px] font-semibold">{playlist.name}</span>
-              <span className="font-mono text-xs opacity-70">{playlist.tracks} tracks</span>
-            </span>
-            <span className="hover-arrow" aria-hidden="true">
-              →
-            </span>
-          </a>
-        ))}
-      </div>
+              <span
+                className={`box-border flex size-10 flex-none items-end rounded p-[5px] font-display text-sm text-[#0b0b0f] ${playlistColors[index % playlistColors.length]}`}
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="truncate text-[15px] font-semibold">{track.title}</span>
+                <span className="truncate font-mono text-xs opacity-70">{track.artists}</span>
+              </span>
+              <span className="hover-arrow" aria-hidden="true">
+                →
+              </span>
+            </a>
+          ))}
+        </div>
+      )}
       <a href={links.spotify} target="_blank" rel="noreferrer" className={`${footerLink} mt-auto`}>
-        open.spotify.com ↗
+        play it on Spotify ↗
       </a>
     </div>
   )

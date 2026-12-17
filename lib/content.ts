@@ -10,12 +10,14 @@ export const profile = {
 
 export const letterboxdUsername = "11a55an"
 
+export const spotifyPlaylistId = "1BdFdltJ4d44P4dpzL3Zeu"
+
 export const links = {
   github: "https://github.com/11a55an",
   linkedin: "https://linkedin.com/in/11a55an",
   x: "https://x.com/11a55an",
   letterboxd: `https://letterboxd.com/${letterboxdUsername}`,
-  spotify: "https://open.spotify.com",
+  spotify: `https://open.spotify.com/playlist/${spotifyPlaylistId}`,
 }
 
 export const tickerWords = ["Build", "Ship", "Debug", "Refactor", "Repeat"]
@@ -61,12 +63,6 @@ export const stackGroups = [
 export const jobs = [
   { when: "[YEAR] — Present", role: "[ROLE]", company: "[COMPANY]", summary: "[What you owned there and one result you're proud of.]" },
   { when: "[YEAR] — [YEAR]", role: "[ROLE]", company: "[COMPANY]", summary: "[What you owned there and one result you're proud of.]" },
-]
-
-export const playlists = [
-  { name: "[Playlist name]", tracks: "[N]", url: links.spotify },
-  { name: "[Playlist name]", tracks: "[N]", url: links.spotify },
-  { name: "[Playlist name]", tracks: "[N]", url: links.spotify },
 ]
 
 export const football = {
