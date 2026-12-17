@@ -67,6 +67,5 @@ export const jobs = [
 
 export const football = {
   club: ["Manchester", "United"],
-  supporterSince: "[YEAR]",
-  nextMatch: { date: "[DATE]", opponent: "[OPPONENT]", competition: "[COMPETITION]", kickOff: "[KICK-OFF TIME]" },
+  espnTeamId: "360",
 }
