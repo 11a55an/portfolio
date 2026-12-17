@@ -2,6 +2,7 @@ export type PlaylistTrack = {
   title: string
   artists: string
   url: string
+  coverUrl: string | null
 }
 
 export type Playlist = {
@@ -19,6 +20,7 @@ type EmbedTrack = {
 }
 
 const ONE_HOUR_IN_SECONDS = 60 * 60
+const NON_BREAKING_SPACE = /\u00a0/g
 const revalidateHourly = { next: { revalidate: ONE_HOUR_IN_SECONDS } }
 
 function playlistUrl(playlistId: string) {
@@ -29,15 +31,17 @@ function trackUrl(trackUri: string) {
   return `https://open.spotify.com/track/${trackUri.split(":").pop()}`
 }
 
-async function fetchPlaylistSummary(playlistId: string) {
-  const response = await fetch(
-    `https://open.spotify.com/oembed?url=${encodeURIComponent(playlistUrl(playlistId))}`,
-    revalidateHourly,
-  )
+async function fetchEmbedSummary(spotifyUrl: string) {
+  const response = await fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(spotifyUrl)}`, revalidateHourly)
   if (!response.ok) return null
 
   const summary: { title: string; thumbnail_url?: string } = await response.json()
   return { name: summary.title, coverUrl: summary.thumbnail_url ?? null }
+}
+
+async function withCover(track: PlaylistTrack): Promise<PlaylistTrack> {
+  const summary = await fetchEmbedSummary(track.url).catch(() => null)
+  return { ...track, coverUrl: summary?.coverUrl ?? null }
 }
 
 async function fetchPlaylistTracks(playlistId: string): Promise<PlaylistTrack[]> {
@@ -52,7 +56,12 @@ async function fetchPlaylistTracks(playlistId: string): Promise<PlaylistTrack[]>
     const embedTracks: EmbedTrack[] = JSON.parse(pageData).props?.pageProps?.state?.data?.entity?.trackList ?? []
     return embedTracks
       .filter((track) => track.isPlayable)
-      .map((track) => ({ title: track.title, artists: track.subtitle.replace(/ /g, " "), url: trackUrl(track.uri) }))
+      .map((track) => ({
+        title: track.title,
+        artists: track.subtitle.replace(NON_BREAKING_SPACE, " "),
+        url: trackUrl(track.uri),
+        coverUrl: null,
+      }))
   } catch {
     return []
   }
@@ -69,10 +78,11 @@ function pickAtRandom<T>(items: T[], count: number) {
 
 export async function getShuffledPlaylist(playlistId: string, trackCount = 4): Promise<Playlist | null> {
   try {
-    const [summary, tracks] = await Promise.all([fetchPlaylistSummary(playlistId), fetchPlaylistTracks(playlistId)])
+    const [summary, tracks] = await Promise.all([fetchEmbedSummary(playlistUrl(playlistId)), fetchPlaylistTracks(playlistId)])
     if (!summary) return null
 
-    return { ...summary, url: playlistUrl(playlistId), tracks: pickAtRandom(tracks, trackCount) }
+    const shuffledTracks = await Promise.all(pickAtRandom(tracks, trackCount).map(withCover))
+    return { ...summary, url: playlistUrl(playlistId), tracks: shuffledTracks }
   } catch {
     return null
   }
