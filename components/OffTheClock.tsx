@@ -107,11 +107,15 @@ async function MusicCard() {
               rel="noreferrer"
               className="hover-row flex items-center gap-3.5 rounded-[10px] px-2 py-2"
             >
-              <span
-                className={`box-border flex size-10 flex-none items-end rounded p-[5px] font-display text-sm text-[#0b0b0f] ${playlistColors[index % playlistColors.length]}`}
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
+              {track.coverUrl ? (
+                <Image src={track.coverUrl} alt={`${track.title} cover`} width={40} height={40} className="size-10 flex-none rounded object-cover" />
+              ) : (
+                <span
+                  className={`box-border flex size-10 flex-none items-end rounded p-[5px] font-display text-sm text-[#0b0b0f] ${playlistColors[index % playlistColors.length]}`}
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              )}
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className="truncate text-[15px] font-semibold">{track.title}</span>
                 <span className="truncate font-mono text-xs opacity-70">{track.artists}</span>
