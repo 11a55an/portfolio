@@ -1,16 +1,14 @@
-import { Mail } from 'lucide-react'
-import { Button } from "@/components/ui/button"
+import { profile } from "@/lib/content"
 
 export function Footer() {
   return (
-    <section className="section-divider py-0">
-      <div className="text-center py-12">
-        <p className="text-muted-foreground terminal-header font-mono mb-4">interested in working together?</p>
-        <Button size="lg" className="gap-2 bg-primary text-primary-foreground hover:bg-primary/90">
-          <Mail className="h-4 w-4" />
-          Get In Touch
-        </Button>
+    <footer className="border-t border-border">
+      <div className="mx-auto flex max-w-[1320px] flex-wrap justify-between gap-3 px-8 py-[26px] font-mono text-[13px] text-subtle">
+        <span>
+          © {new Date().getFullYear()} {profile.name}
+        </span>
+        <span>11 = H · 55 = SS · built with code &amp; chai</span>
       </div>
-    </section>
+    </footer>
   )
 }
