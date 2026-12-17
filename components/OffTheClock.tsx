@@ -1,7 +1,8 @@
 import Image from "next/image"
-import { football, letterboxdUsername, links, spotifyPlaylistId } from "@/lib/content"
+import { letterboxdUsername, links, spotifyPlaylistId } from "@/lib/content"
 import { getRecentlyWatched, type DiaryEntry } from "@/lib/letterboxd"
 import { getShuffledPlaylist } from "@/lib/spotify"
+import { FootballCard } from "./FootballCard"
 import { SectionHeading } from "./SectionHeading"
 
 const posterColors = ["bg-poster-sand", "bg-highlight", "bg-poster-blue", "bg-poster-pink", "bg-poster-yellow"]
@@ -130,36 +131,6 @@ async function MusicCard() {
       <a href={links.spotify} target="_blank" rel="noreferrer" className={`${footerLink} mt-auto`}>
         play it on Spotify ↗
       </a>
-    </div>
-  )
-}
-
-function FootballCard() {
-  const { nextMatch } = football
-
-  return (
-    <div className="lift flex min-w-0 flex-[1_1_340px] flex-col gap-5 rounded-3xl border border-united bg-united p-7 text-white">
-      <div className="flex items-center justify-between">
-        <span className={cardTitle}>Football</span>
-        <span className="font-mono text-xs">red since {football.supporterSince}</span>
-      </div>
-      <div className="font-display text-[64px] leading-[0.9] uppercase">
-        {football.club[0]}
-        <br />
-        {football.club[1]}
-      </div>
-      <div className="mt-auto flex flex-col gap-2.5 rounded-[14px] bg-white p-[18px] text-foreground">
-        <div className="flex justify-between font-mono text-xs tracking-[1.5px] text-body uppercase">
-          <span>Next match</span>
-          <span>
-            <span className="pulse-dot text-united">●</span> {nextMatch.date}
-          </span>
-        </div>
-        <div className="text-xl font-semibold">Man United vs {nextMatch.opponent}</div>
-        <div className="font-mono text-xs text-body">
-          {nextMatch.competition} · {nextMatch.kickOff}
-        </div>
-      </div>
     </div>
   )
 }
