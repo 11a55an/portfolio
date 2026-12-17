@@ -1,21 +1,25 @@
-import { Sidebar } from "../components/Sidebar"
-import { About } from "../components/About"
-import { Projects } from "../components/Projects"
-import { Blog } from "../components/Blog"
+import { Nav } from "../components/Nav"
+import { Hero } from "../components/Hero"
+import { Ticker } from "../components/Ticker"
+import { Work } from "../components/Work"
+import { Stack } from "../components/Stack"
+import { Experience } from "../components/Experience"
+import { OffTheClock } from "../components/OffTheClock"
+import { Contact } from "../components/Contact"
 import { Footer } from "../components/Footer"
 
 export default function PortfolioPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="flex flex-col md:flex-row">
-        <Sidebar />
-        <main className="flex-1 p-8 md:p-12 lg:p-16 max-w-4xl">
-          <About />
-          <Projects />
-          <Blog />
-          <Footer />
-        </main>
-      </div>
+    <div className="min-h-screen overflow-hidden bg-background text-foreground">
+      <Nav />
+      <Hero />
+      <Ticker />
+      <Work />
+      <Stack />
+      <Experience />
+      <OffTheClock />
+      <Contact />
+      <Footer />
     </div>
   )
 }

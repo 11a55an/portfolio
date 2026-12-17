@@ -1,0 +1,136 @@
+import { films, football, links, playlists } from "@/lib/content"
+import { SectionHeading } from "./SectionHeading"
+
+const posterColors = ["bg-poster-sand", "bg-highlight", "bg-poster-blue", "bg-poster-pink", "bg-poster-yellow"]
+const playlistColors = ["bg-poster-blue", "bg-highlight", "bg-poster-pink"]
+const cardTitle = "font-display text-[34px] uppercase"
+const caption = "font-mono text-xs text-subtle"
+const footerLink = "underline-grow self-start py-1.5 font-mono text-[13px] text-ink"
+
+function FilmsCard() {
+  const reel = [...films.recent, ...films.recent]
+
+  return (
+    <div className="lift flex min-w-0 flex-[1_1_340px] flex-col gap-[22px] overflow-hidden rounded-3xl border border-line bg-card py-7">
+      <div className="flex items-center justify-between px-7">
+        <span className={cardTitle}>Films</span>
+        <span className={caption}>recently watched</span>
+      </div>
+      <div className="reel overflow-hidden">
+        <div className="marquee marquee-slow flex w-max gap-3 pl-7">
+          {reel.map((film, index) => (
+            <div
+              key={index}
+              className={`box-border flex h-[165px] w-[110px] flex-none flex-col justify-between rounded-md p-2.5 text-[#0b0b0f] ${posterColors[index % posterColors.length]}`}
+            >
+              <span className="font-mono text-[11px]">{film.rating}</span>
+              <span className="font-display text-lg leading-none uppercase">{film.title}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="flex flex-col gap-1.5 px-7 text-[15px]">
+        <span className="text-subtle">All-time favourite</span>
+        <span className="font-semibold">{films.favourite}</span>
+      </div>
+      <a href={links.letterboxd} target="_blank" rel="noreferrer" className={`${footerLink} mx-7`}>
+        letterboxd.com/11a55an ↗
+      </a>
+    </div>
+  )
+}
+
+function MusicCard() {
+  const equalizerDelays = ["0s", "-.3s", "-.6s", "-.15s"]
+
+  return (
+    <div className="lift flex min-w-0 flex-[1_1_340px] flex-col gap-5 rounded-3xl border border-line bg-card p-7">
+      <div className="flex items-center justify-between">
+        <span className={cardTitle}>Music</span>
+        <div className="equalizer flex h-5 items-end gap-[3px]" aria-hidden="true">
+          {equalizerDelays.map((delay) => (
+            <span key={delay} className="h-5 w-1 bg-primary" style={{ animationDelay: delay }} />
+          ))}
+        </div>
+      </div>
+      <div className={caption}>playlists I made on Spotify</div>
+      <div className="flex flex-col gap-1">
+        {playlists.map((playlist, index) => (
+          <a
+            key={index}
+            href={playlist.url}
+            target="_blank"
+            rel="noreferrer"
+            className="hover-row flex items-center gap-3.5 rounded-[10px] px-2 py-2.5"
+          >
+            <span
+              className={`box-border flex size-12 flex-none items-end rounded p-[5px] font-display text-sm text-[#0b0b0f] ${playlistColors[index % playlistColors.length]}`}
+            >
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <span className="text-[15px] font-semibold">{playlist.name}</span>
+              <span className="font-mono text-xs opacity-70">{playlist.tracks} tracks</span>
+            </span>
+            <span className="hover-arrow" aria-hidden="true">
+              →
+            </span>
+          </a>
+        ))}
+      </div>
+      <a href={links.spotify} target="_blank" rel="noreferrer" className={`${footerLink} mt-auto`}>
+        open.spotify.com ↗
+      </a>
+    </div>
+  )
+}
+
+function FootballCard() {
+  const { nextMatch } = football
+
+  return (
+    <div className="lift flex min-w-0 flex-[1_1_340px] flex-col gap-5 rounded-3xl border border-united bg-united p-7 text-white">
+      <div className="flex items-center justify-between">
+        <span className={cardTitle}>Football</span>
+        <span className="font-mono text-xs">red since {football.supporterSince}</span>
+      </div>
+      <div className="font-display text-[64px] leading-[0.9] uppercase">
+        {football.club[0]}
+        <br />
+        {football.club[1]}
+      </div>
+      <div className="mt-auto flex flex-col gap-2.5 rounded-[14px] bg-white p-[18px] text-foreground">
+        <div className="flex justify-between font-mono text-xs tracking-[1.5px] text-body uppercase">
+          <span>Next match</span>
+          <span>
+            <span className="pulse-dot text-united">●</span> {nextMatch.date}
+          </span>
+        </div>
+        <div className="text-xl font-semibold">Man United vs {nextMatch.opponent}</div>
+        <div className="font-mono text-xs text-body">
+          {nextMatch.competition} · {nextMatch.kickOff}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function OffTheClock() {
+  return (
+    <section id="off-the-clock" className="mx-auto flex max-w-[1320px] flex-col gap-10 px-8 pt-36">
+      <div className="flex flex-wrap items-end justify-between gap-5">
+        <SectionHeading index="04" label="off the clock" className="text-[clamp(48px,6vw,72px)]">
+          When I&apos;m not coding
+        </SectionHeading>
+        <p className="m-0 max-w-[360px] text-[17px] leading-[1.55] text-body">
+          Films, playlists and ninety minutes of Manchester United stress every weekend.
+        </p>
+      </div>
+      <div className="flex flex-wrap gap-5">
+        <FilmsCard />
+        <MusicCard />
+        <FootballCard />
+      </div>
+    </section>
+  )
+}
