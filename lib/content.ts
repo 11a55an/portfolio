@@ -8,11 +8,13 @@ export const profile = {
   email: "iamhassantahir@gmail.com",
 }
 
+export const letterboxdUsername = "11a55an"
+
 export const links = {
   github: "https://github.com/11a55an",
   linkedin: "https://linkedin.com/in/11a55an",
   x: "https://x.com/11a55an",
-  letterboxd: "https://letterboxd.com/11a55an",
+  letterboxd: `https://letterboxd.com/${letterboxdUsername}`,
   spotify: "https://open.spotify.com",
 }
 
@@ -60,17 +62,6 @@ export const jobs = [
   { when: "[YEAR] — Present", role: "[ROLE]", company: "[COMPANY]", summary: "[What you owned there and one result you're proud of.]" },
   { when: "[YEAR] — [YEAR]", role: "[ROLE]", company: "[COMPANY]", summary: "[What you owned there and one result you're proud of.]" },
 ]
-
-export const films = {
-  recent: [
-    { title: "[Film]", rating: "★★★★½" },
-    { title: "[Film]", rating: "★★★★" },
-    { title: "[Film]", rating: "★★★★★" },
-    { title: "[Film]", rating: "★★★½" },
-    { title: "[Film]", rating: "★★★★" },
-  ],
-  favourite: "[FILM TITLE]",
-}
 
 export const playlists = [
   { name: "[Playlist name]", tracks: "[N]", url: links.spotify },

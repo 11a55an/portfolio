@@ -1,4 +1,6 @@
-import { films, football, links, playlists } from "@/lib/content"
+import Image from "next/image"
+import { football, letterboxdUsername, links, playlists } from "@/lib/content"
+import { getRecentlyWatched, type DiaryEntry } from "@/lib/letterboxd"
 import { SectionHeading } from "./SectionHeading"
 
 const posterColors = ["bg-poster-sand", "bg-highlight", "bg-poster-blue", "bg-poster-pink", "bg-poster-yellow"]
@@ -7,8 +9,34 @@ const cardTitle = "font-display text-[34px] uppercase"
 const caption = "font-mono text-xs text-subtle"
 const footerLink = "underline-grow self-start py-1.5 font-mono text-[13px] text-ink"
 
-function FilmsCard() {
-  const reel = [...films.recent, ...films.recent]
+function Poster({ film, fallbackColor }: { film: DiaryEntry; fallbackColor: string }) {
+  return (
+    <a
+      href={film.filmUrl}
+      target="_blank"
+      rel="noreferrer"
+      title={`${film.title} (${film.year})`}
+      className={`relative box-border flex h-[165px] w-[110px] flex-none flex-col justify-between overflow-hidden rounded-md p-2.5 text-[#0b0b0f] ${fallbackColor}`}
+    >
+      {film.posterUrl && (
+        <>
+          <Image src={film.posterUrl} alt={`${film.title} poster`} fill sizes="110px" className="object-cover" />
+          <span className="absolute inset-0 bg-linear-to-b from-black/70 via-transparent to-transparent" />
+        </>
+      )}
+      <span className={`relative font-mono text-[11px] ${film.posterUrl ? "text-white" : ""}`}>
+        {film.rating}
+        {film.liked && <span className="ml-1 text-[#ff8000]">♥</span>}
+      </span>
+      {!film.posterUrl && <span className="relative font-display text-lg leading-none uppercase">{film.title}</span>}
+    </a>
+  )
+}
+
+async function FilmsCard() {
+  const recentlyWatched = await getRecentlyWatched(letterboxdUsername)
+  const [latest] = recentlyWatched
+  const reel = [...recentlyWatched, ...recentlyWatched]
 
   return (
     <div className="lift flex min-w-0 flex-[1_1_340px] flex-col gap-[22px] overflow-hidden rounded-3xl border border-line bg-card py-7">
@@ -16,25 +44,27 @@ function FilmsCard() {
         <span className={cardTitle}>Films</span>
         <span className={caption}>recently watched</span>
       </div>
-      <div className="reel overflow-hidden">
-        <div className="marquee marquee-slow flex w-max gap-3 pl-7">
-          {reel.map((film, index) => (
-            <div
-              key={index}
-              className={`box-border flex h-[165px] w-[110px] flex-none flex-col justify-between rounded-md p-2.5 text-[#0b0b0f] ${posterColors[index % posterColors.length]}`}
-            >
-              <span className="font-mono text-[11px]">{film.rating}</span>
-              <span className="font-display text-lg leading-none uppercase">{film.title}</span>
+      {latest ? (
+        <>
+          <div className="reel overflow-hidden">
+            <div className="marquee marquee-slow flex w-max gap-3 pl-7">
+              {reel.map((film, index) => (
+                <Poster key={index} film={film} fallbackColor={posterColors[index % posterColors.length]} />
+              ))}
             </div>
-          ))}
-        </div>
-      </div>
-      <div className="flex flex-col gap-1.5 px-7 text-[15px]">
-        <span className="text-subtle">All-time favourite</span>
-        <span className="font-semibold">{films.favourite}</span>
-      </div>
+          </div>
+          <div className="flex flex-col gap-1.5 px-7 text-[15px]">
+            <span className="text-subtle">Last watched · {latest.watchedOn}</span>
+            <span className="font-semibold">
+              {latest.title} <span className="font-normal text-subtle">({latest.year})</span> {latest.rating}
+            </span>
+          </div>
+        </>
+      ) : (
+        <p className="m-0 px-7 text-[15px] text-subtle">The diary is on a break. Catch up on Letterboxd.</p>
+      )}
       <a href={links.letterboxd} target="_blank" rel="noreferrer" className={`${footerLink} mx-7`}>
-        letterboxd.com/11a55an ↗
+        letterboxd.com/{letterboxdUsername} ↗
       </a>
     </div>
   )
