@@ -54,15 +54,15 @@ function Fixture({ match }: { match: Match }) {
           <span className="pulse-dot text-united">●</span> {isLive ? match.clock : <LocalKickoff isoDate={match.kickoff} part="date" />}
         </span>
       </div>
-      <div className="flex items-center justify-between gap-3 text-lg font-semibold">
-        <span className="flex min-w-0 items-center gap-2">
-          <Crest side={match.home} size={28} />
-          <span className="truncate">{match.home.name}</span>
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-base leading-tight font-semibold">
+        <span className="flex flex-col items-center gap-1.5 text-center">
+          <Crest side={match.home} size={32} />
+          {match.home.name}
         </span>
-        <span className="flex-none font-mono text-base">{isLive ? `${match.home.score}–${match.away.score}` : "vs"}</span>
-        <span className="flex min-w-0 items-center justify-end gap-2 text-right">
-          <span className="truncate">{match.away.name}</span>
-          <Crest side={match.away} size={28} />
+        <span className="font-mono text-base">{isLive ? `${match.home.score}–${match.away.score}` : "vs"}</span>
+        <span className="flex flex-col items-center gap-1.5 text-center">
+          <Crest side={match.away} size={32} />
+          {match.away.name}
         </span>
       </div>
       <div className="font-mono text-xs text-body">

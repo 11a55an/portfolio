@@ -10,7 +10,7 @@ const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"
 const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton" })
 
 export const metadata: Metadata = {
-  title: "11a55an.dev · Hassan Tahir, software engineer",
+  title: "Hassan. · software engineer",
   description: "I build software that ships, scales and works.",
 }
 
