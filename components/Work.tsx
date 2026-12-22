@@ -48,25 +48,32 @@ export function Work() {
       <FeaturedProject />
 
       <div className="flex flex-col">
-        {projects.map((project, index) => (
-          <a
-            key={project.name}
-            href={project.url}
-            target="_blank"
-            rel="noreferrer"
-            className="hover-row flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-border px-2 py-[30px]"
-          >
-            <span className="w-8 font-mono text-sm opacity-70">{String(index + 2).padStart(2, "0")}</span>
-            <span className="flex min-w-0 flex-[1_1_300px] flex-col gap-1.5">
-              <span className="text-[28px] font-semibold tracking-[-0.5px] break-words">{project.name}</span>
-              <span className="text-[15px] opacity-75">{project.description}</span>
-            </span>
-            <span className="font-mono text-[13px] opacity-75">{project.stack.join(" · ")}</span>
-            <span className="hover-arrow text-[30px]" aria-hidden="true">
-              →
-            </span>
-          </a>
-        ))}
+        {projects.map((project, index) => {
+          const details = (
+            <>
+              <span className="w-8 font-mono text-sm opacity-70">{String(index + 2).padStart(2, "0")}</span>
+              <span className="flex min-w-0 flex-[1_1_300px] flex-col gap-1.5">
+                <span className="text-[28px] font-semibold tracking-[-0.5px] break-words">{project.name}</span>
+                <span className="text-[15px] opacity-75">{project.description}</span>
+              </span>
+              <span className="font-mono text-[13px] opacity-75">{project.stack.join(" · ")}</span>
+            </>
+          )
+          const rowLayout = "flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-border px-2 py-[30px]"
+
+          return project.url ? (
+            <a key={project.name} href={project.url} target="_blank" rel="noreferrer" className={`hover-row ${rowLayout}`}>
+              {details}
+              <span className="hover-arrow text-[30px]" aria-hidden="true">
+                →
+              </span>
+            </a>
+          ) : (
+            <div key={project.name} className={rowLayout}>
+              {details}
+            </div>
+          )
+        })}
       </div>
     </section>
   )
