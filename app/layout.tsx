@@ -1,13 +1,13 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Anton, Inter, JetBrains_Mono } from "next/font/google"
+import localFont from "next/font/local"
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import "./globals.css"
 
-const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-inter" })
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-jetbrains-mono" })
-const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton" })
+const inter = localFont({ src: "./fonts/inter-variable.woff2", weight: "100 900", variable: "--font-inter" })
+const jetbrainsMono = localFont({ src: "./fonts/jetbrains-mono-variable.woff2", weight: "100 800", variable: "--font-jetbrains-mono" })
+const anton = localFont({ src: "./fonts/anton-regular.woff2", weight: "400", variable: "--font-anton" })
 
 export const metadata: Metadata = {
   title: "Hassan. · software engineer",
