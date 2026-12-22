@@ -38,7 +38,7 @@ function CodeWindow() {
       </div>
       <div className="flex gap-[18px] px-5 pt-[22px] pb-6 leading-[1.75]">
         <div aria-hidden="true" className="text-right text-editor-gutter">
-          {Array.from({ length: 9 }, (_, index) => (
+          {Array.from({ length: 8 }, (_, index) => (
             <div key={index}>{index + 1}</div>
           ))}
         </div>
@@ -48,7 +48,6 @@ function CodeWindow() {
           {"  role: "}<span className={string}>&apos;{profile.role}&apos;</span>{",\n"}
           {"  stack: ["}<span className={string}>&apos;Python&apos;</span>, <span className={string}>&apos;Playwright&apos;</span>{"],\n"}
           {"  offTheClock: ["}<span className={string}>&apos;films&apos;</span>, <span className={string}>&apos;playlists&apos;</span>, <span className={string}>&apos;Man United&apos;</span>{"],\n"}
-          {"  fuel: "}<span className={string}>&apos;chai&apos;</span>{",\n"}
           {"};\n\n"}
           <span className={keyword}>export default</span> hassan;<span className="blink text-highlight">▍</span>
         </pre>

@@ -7,7 +7,7 @@ export function Footer() {
         <span>
           © {new Date().getFullYear()} {profile.name}
         </span>
-        <span>11 = H · 55 = SS · built with code &amp; chai</span>
+        <span>11 = H · 55 = SS</span>
       </div>
     </footer>
   )
