@@ -30,24 +30,26 @@ export const featuredProject = {
   source: "https://github.com/11a55an/jobsensei",
 }
 
-export const projects = [
+export const projects: { name: string; description: string; stack: string[]; url?: string }[] = [
   {
-    name: "iris-bvvg-tenders-harvester",
-    description: "Python scraper that harvests tender listings from the BVVG portal.",
-    stack: ["Python", "Scraping"],
-    url: "https://github.com/11a55an/iris-bvvg-tenders-harvester",
-  },
-  {
-    name: "music-recommendation-system",
-    description: "Music recommendation desktop app built on the Spotify API.",
-    stack: ["Python", "PyQt6"],
+    name: "Music Recommendation System",
+    description:
+      "Desktop music player that recommends songs from your playlist using TF-IDF and cosine similarity, with Spotify playback and Genius lyrics.",
+    stack: ["Python", "PyQt6", "Spotify API"],
     url: "https://github.com/11a55an/music-recommendation-system",
   },
   {
-    name: "the-notch-app",
-    description: "A native Swift app.",
-    stack: ["Swift"],
-    url: "https://github.com/11a55an/the-notch-app",
+    name: "EnviroCast",
+    description:
+      "Real-time indoor and outdoor air monitoring with 7-day hourly pollutant forecasts from 1D-CNN models, fed by an Arduino and ESP32 sensor rig and surfaced in a Flutter app.",
+    stack: ["Python", "Deep learning", "IoT", "Flutter"],
+  },
+  {
+    name: "Swans Flag Crew",
+    description:
+      "The platform behind Swansea City AFC's official matchday flag crew: squad sign-ups, junior crew onboarding and crew comms across mobile and web.",
+    stack: ["Flutter", "Next.js", "Supabase"],
+    url: "https://swans.flagcrew.app",
   },
 ]
 
