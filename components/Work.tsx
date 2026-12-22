@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { featuredProject, links, projects } from "@/lib/content"
 import { SectionHeading } from "./SectionHeading"
 
@@ -18,16 +19,22 @@ function FeaturedProject() {
           ))}
         </div>
         <div className="mt-auto flex gap-5 pt-3 font-mono text-sm">
-          <a href={featuredProject.source} target="_blank" rel="noreferrer" className="underline-grow py-2 text-ink">
-            Source ↗
-          </a>
+          {featuredProject.links.map(({ label, url }) => (
+            <a key={label} href={url} target="_blank" rel="noreferrer" className="underline-grow py-2 text-ink">
+              {label} ↗
+            </a>
+          ))}
         </div>
       </div>
-      <div
-        aria-hidden="true"
-        className="flex min-h-[380px] flex-[1.3_1_480px] items-center justify-center bg-slot font-mono text-[13px] text-subtle"
-      >
-        Project screenshot
+      <div className="relative min-h-[380px] flex-[1.3_1_480px] bg-editor">
+        <Image
+          src={featuredProject.image.src}
+          alt={featuredProject.image.alt}
+          fill
+          sizes="(min-width: 1024px) 720px, 100vw"
+          className="object-cover"
+          priority
+        />
       </div>
     </article>
   )
