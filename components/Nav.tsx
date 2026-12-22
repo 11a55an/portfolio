@@ -9,7 +9,7 @@ export function Nav() {
   return (
     <nav className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-3 px-8 py-[22px] font-mono text-sm">
       <a href="#top" className="py-2.5 text-lg font-bold">
-        11a55an<span className="text-ink">.dev</span>
+        Hassan<span className="text-ink">.</span>
       </a>
       <div className="flex flex-wrap gap-1">
         {sections.map(({ id, label }) => (
