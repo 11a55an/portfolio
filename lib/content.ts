@@ -60,9 +60,25 @@ export const stackGroups = [
   { title: "Cloud & infra", items: ["AWS", "Google Cloud", "Firebase", "Apify", "Self-hosted"] },
 ]
 
-export const jobs = [
-  { when: "[YEAR] — Present", role: "[ROLE]", company: "[COMPANY]", summary: "[What you owned there and one result you're proud of.]" },
-  { when: "[YEAR] — [YEAR]", role: "[ROLE]", company: "[COMPANY]", summary: "[What you owned there and one result you're proud of.]" },
+export const jobs: { when: string; role: string; company: string; summary?: string }[] = [
+  {
+    when: "May 2025 — Present",
+    role: "Software Engineer",
+    company: "Linked Matrix",
+    summary: "Joined as an Associate Software Engineer and was promoted to Software Engineer in May 2026.",
+  },
+  {
+    when: "Oct 2024 — Apr 2025",
+    role: "Python Developer",
+    company: "Crective",
+    summary:
+      "Built AI-driven automation and content generation in Python, Scrapy and Playwright data pipelines, Celery and Redis background jobs, real-time integrations over WebSockets and REST, and Docker-based CI/CD.",
+  },
+  {
+    when: "Nov 2023 — Apr 2024",
+    role: "Machine Learning Engineer",
+    company: "The Junk Tech",
+  },
 ]
 
 export const football = {
