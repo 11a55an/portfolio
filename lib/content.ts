@@ -23,14 +23,25 @@ export const links = {
 export const tickerWords = ["Build", "Ship", "Debug", "Refactor", "Repeat"]
 
 export const featuredProject = {
-  name: "JobSensei",
+  name: "Swans Flag Crew",
   description:
-    "An AI-powered toolset that takes the grind out of job applications: a Python CLI that scores your resume against a job description with deep analytical feedback, and a Chrome extension that fills out application forms for you.",
-  stack: ["TypeScript", "Python", "Chrome Extension"],
-  source: "https://github.com/11a55an/jobsensei",
+    "The platform behind Swansea City AFC's official matchday flag crew. Squad sign-ups, junior crew onboarding and WhatsApp-first comms across a Flutter mobile app and a Next.js web app on Supabase, now offered to clubs everywhere as FlagCrew.",
+  stack: ["Flutter", "Next.js", "Supabase", "TypeScript"],
+  image: { src: "/projects/swans-flag-crew.png", alt: "Swans Flag Crew app on two phones with the tagline Organise. Sign up. Show." },
+  links: [
+    { label: "Live app", url: "https://swans.flagcrew.app" },
+    { label: "FlagCrew", url: "https://www.flagcrew.app" },
+  ],
 }
 
 export const projects: { name: string; description: string; stack: string[]; url?: string }[] = [
+  {
+    name: "JobSensei",
+    description:
+      "AI toolset for job hunting: a Python CLI that scores your resume against a job description, plus a Chrome extension that fills out application forms.",
+    stack: ["TypeScript", "Python", "Chrome Extension"],
+    url: "https://github.com/11a55an/jobsensei",
+  },
   {
     name: "Music Recommendation System",
     description:
@@ -43,13 +54,6 @@ export const projects: { name: string; description: string; stack: string[]; url
     description:
       "Real-time indoor and outdoor air monitoring with 7-day hourly pollutant forecasts from 1D-CNN models, fed by an Arduino and ESP32 sensor rig and surfaced in a Flutter app.",
     stack: ["Python", "Deep learning", "IoT", "Flutter"],
-  },
-  {
-    name: "Swans Flag Crew",
-    description:
-      "The platform behind Swansea City AFC's official matchday flag crew: squad sign-ups, junior crew onboarding and crew comms across mobile and web.",
-    stack: ["Flutter", "Next.js", "Supabase"],
-    url: "https://swans.flagcrew.app",
   },
 ]
 
